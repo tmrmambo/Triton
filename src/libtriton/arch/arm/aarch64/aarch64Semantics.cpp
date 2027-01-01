@@ -389,7 +389,17 @@ namespace triton {
             case ID_INS_RET:       this->ret_s(inst);           break;
             case ID_INS_REV16:     this->rev16_s(inst);         break;
             case ID_INS_REV32:     this->rev32_s(inst);         break;
-            case ID_INS_REV64:     this->rev_s(inst);           break;
+            case ID_INS_REV64:
+              if (inst.operands.size() >= 2 &&
+                  inst.operands[0].getType() == triton::arch::OP_REG &&
+                  inst.operands[0].getConstRegister().getVASType() != triton::arch::arm::ID_VAS_INVALID) {
+                if (!AArch64ExtraSemantics(this).buildSemantics(inst))
+                  this->rev_s(inst);
+              }
+              else {
+                this->rev_s(inst);
+              }
+              break;
             case ID_INS_REV:       this->rev_s(inst);           break;
             case ID_INS_ROR:       this->ror_s(inst);           break;
             case ID_INS_SBC:       this->sbc_s(inst);           break;
