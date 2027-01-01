@@ -19,6 +19,7 @@ set(LIBTRITON_SOURCE_FILES
     arch/architecture.cpp
     arch/arm/aarch64/aarch64Cpu.cpp
     arch/arm/aarch64/aarch64Semantics.cpp
+    arch/arm/aarch64/extra/aarch64Extra.cpp
     arch/arm/aarch64/aarch64Specifications.cpp
     arch/arm/arm32/arm32Cpu.cpp
     arch/arm/arm32/arm32Semantics.cpp

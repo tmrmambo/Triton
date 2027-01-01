@@ -53,6 +53,9 @@ namespace triton {
             \brief The AArch64 ISA semantics. */
         class AArch64Semantics : public SemanticsInterface {
           private:
+            //! Extra SIMD&FP semantics implementation (arch/arm/aarch64/extra/).
+            friend class AArch64ExtraSemantics;
+
             //! Architecture API
             triton::arch::Architecture* architecture;
 

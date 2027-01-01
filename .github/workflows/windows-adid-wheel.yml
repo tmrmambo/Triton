@@ -60,6 +60,7 @@ jobs:
           $whl = Get-ChildItem "${{ github.workspace }}\wheelhouse\windows_x86_64\*.whl" | Select-Object -First 1
           python -m pip install $whl.FullName
           python tests\adid_smoke.py
+          python tests\adid_extra.py
 
       - name: Upload Wheel package
         uses: actions/upload-artifact@v7

@@ -7,6 +7,7 @@
 
 #include <triton/aarch64Semantics.hpp>
 #include <triton/aarch64Specifications.hpp>
+#include "extra/aarch64Extra.hpp"
 #include <triton/astContext.hpp>
 #include <triton/cpuSize.hpp>
 #include <triton/exceptions.hpp>
@@ -445,7 +446,9 @@ namespace triton {
             case ID_INS_UXTH:      this->uxth_s(inst);          break;
             case ID_INS_XTN:       this->xtn_s(inst);           break;
             default:
-              this->exception = triton::arch::FAULT_UD;
+              if (!AArch64ExtraSemantics(this).buildSemantics(inst)) {
+                this->exception = triton::arch::FAULT_UD;
+              }
               break;
           }
           return this->exception;
